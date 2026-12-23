@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: volunteer-shift-hub-db
+    environment:
+      POSTGRES_DB: volunteer_shift_hub
+      POSTGRES_USER: vsh_user
+      POSTGRES_PASSWORD: vsh_pass
+    ports:
+      - "5432:5432"
+    volumes:
+      - vsh_pgdata:/var/lib/postgresql/data
+
+volumes:
+  vsh_pgdata:
